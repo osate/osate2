@@ -115,6 +115,7 @@ import org.osate.ba.aadlba.ForOrForAllStatement;
 import org.osate.ba.aadlba.GroupHolder;
 import org.osate.ba.aadlba.GroupableElement;
 import org.osate.ba.aadlba.IndexableElement;
+import org.osate.ba.aadlba.IntegerRange;
 import org.osate.ba.aadlba.InternalPortHolder;
 import org.osate.ba.aadlba.InternalPortSendAction;
 import org.osate.ba.aadlba.IterativeVariable;
@@ -786,7 +787,8 @@ public final class DeclarativeToStrictTranslator {
 		 * </p>
 		 */
 		private DataClassifier iteratedElementClassifier(final ForOrForAllStatement loop) {
-			if (!(loop.getIteratedValues() instanceof Element iterated)) {
+			final var iterated = loop.getIteratedValues();
+			if (iterated == null || iterated instanceof IntegerRange) {
 				return null;
 			}
 			try {
