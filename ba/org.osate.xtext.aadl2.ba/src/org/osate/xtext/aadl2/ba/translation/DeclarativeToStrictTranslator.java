@@ -1179,6 +1179,15 @@ public final class DeclarativeToStrictTranslator {
 					? findEnumeratorsAssociation(owner)
 					: null;
 			for (final var field : fields) {
+				final var selector = field.getSelector();
+				if (selector != null) {
+					// A bound qualifies the preceding property name and has no declaration of its own.
+					final var bound = "upper_bound".equalsIgnoreCase(selector) ? FACTORY.createUpperBound()
+							: FACTORY.createLowerBound();
+					result.getProperties().getLast().setField(trace(bound, field));
+					previous = null;
+					continue;
+				}
 				var resolved = selectPropertyFieldValue(previous, field);
 				if (resolved == null && previous == primaryElement && enumerators != null) {
 					resolved = selectPropertyFieldValue(enumerators, field);
