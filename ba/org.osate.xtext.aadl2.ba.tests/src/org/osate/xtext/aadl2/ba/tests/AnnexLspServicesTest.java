@@ -59,6 +59,7 @@ import org.eclipse.lsp4j.TextDocumentIdentifier;
 import org.eclipse.lsp4j.TextEdit;
 import org.eclipse.lsp4j.services.LanguageClient;
 import org.eclipse.xtext.findReferences.IReferenceFinder;
+import org.eclipse.xtext.formatting2.FormatterRequest;
 import org.eclipse.xtext.ide.server.Document;
 import org.eclipse.xtext.ide.server.ILanguageServerAccess;
 import org.eclipse.xtext.ide.server.occurrences.IDocumentHighlightService;
@@ -75,6 +76,7 @@ import org.eclipse.xtext.testing.InjectWith;
 import org.eclipse.xtext.testing.XtextRunner;
 import org.eclipse.xtext.testing.validation.ValidationTestHelper;
 import org.eclipse.xtext.util.CancelIndicator;
+import org.eclipse.xtext.util.ExceptionAcceptor;
 import org.eclipse.xtext.util.Modules2;
 import org.eclipse.xtext.util.concurrent.IUnitOfWork;
 import org.junit.After;
@@ -449,7 +451,9 @@ public class AnnexLspServicesTest extends XtextTest {
 			return new Aadl2StandaloneSetup() {
 				@Override
 				public Injector createInjector() {
-					return Guice.createInjector(Modules2.mixin(createRuntimeModule(), new Aadl2IdeModule()));
+					return Guice.createInjector(Modules2.mixin(createRuntimeModule(), new Aadl2IdeModule(),
+							binder -> binder.bind(FormatterRequest.class).toProvider(
+									() -> new FormatterRequest().setExceptionHandler(ExceptionAcceptor.THROWING))));
 				}
 			}.createInjectorAndDoEMFRegistration();
 		}
