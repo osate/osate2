@@ -40,6 +40,7 @@ import org.eclipse.xtext.formatting2.IHiddenRegionFormatter;
 import org.eclipse.xtext.formatting2.ITextReplacerContext;
 import org.eclipse.xtext.formatting2.internal.AbstractTextReplacer;
 import org.eclipse.xtext.formatting2.regionaccess.ISemanticRegion;
+import org.eclipse.xtext.formatting2.regionaccess.ITextRegionAccessDiff;
 import org.eclipse.xtext.formatting2.regionaccess.ITextReplacement;
 import org.eclipse.xtext.formatting2.regionaccess.TextRegionAccessBuilder;
 import org.eclipse.xtext.formatting2.regionaccess.internal.NodeModelBasedRegionAccess;
@@ -838,7 +839,6 @@ public class Aadl2Formatter extends PropertiesFormatter {
 		ISemanticRegion sourceTextRegion = textRegionExtensions.regionFor(defaultAnnexLibrary)
 				.assignment(grammarAccess.getDefaultAnnexLibraryAccess().getSourceTextAssignment_2());
 		formatAnnexText(parsedLibrary, defaultAnnexLibrary.getName(), sourceTextRegion, 1, document);
-		performModification(defaultAnnexLibrary, () -> defaultAnnexLibrary.setParsedAnnexLibrary(parsedLibrary));
 		document.prepend(
 				textRegionExtensions.regionFor(defaultAnnexLibrary)
 						.keyword(grammarAccess.getDefaultAnnexLibraryAccess().getSemicolonKeyword_3()),
@@ -1997,8 +1997,6 @@ public class Aadl2Formatter extends PropertiesFormatter {
 		ISemanticRegion sourceTextRegion = textRegionExtensions.regionFor(defaultAnnexSubclause)
 				.assignment(grammarAccess.getDefaultAnnexSubclauseAccess().getSourceTextAssignment_2());
 		formatAnnexText(parsedSubclause, defaultAnnexSubclause.getName(), sourceTextRegion, 2, document);
-		performModification(defaultAnnexSubclause,
-				() -> defaultAnnexSubclause.setParsedAnnexSubclause(parsedSubclause));
 
 		// In modes
 		ISemanticRegion leftParenthesis = textRegionExtensions.regionFor(defaultAnnexSubclause)
@@ -3214,25 +3212,9 @@ public class Aadl2Formatter extends PropertiesFormatter {
 	}
 
 	/**
-	 * The process for formatting an annex is as follows: 1. Place the annex object
-	 * into its own resource. This causes the annex text to effectively exist
-	 * isolated and independent of the surrounding core text. 2. Inject the annex
-	 * formatter and format the annex text. 3. Replace the annex text in the aadl
-	 * file with the formatted annex text.
-	 *
-	 * The specifics of setting up the FormatterRequest for the annex formatter are
-	 * different based upon how the core formatter was invoked. If the user invoked
-	 * formatting on a text file, then the node model is available which is then
-	 * used to setup the FormatterRequest. If formatting was invoked as a part of
-	 * serialization, then the node model is not be available and the serializer is
-	 * used to setup the FormatterRequest.
-	 *
-	 * We need to setup an XtextResource with the AnnexLibrary or AnnexSubclause as
-	 * the root object. If the FormatterRequest is based on the node model, then the
-	 * XtextResource also needs the IParseResult attached as well. This is necessary
-	 * because the annex formatter takes a resource as a parameter and then it
-	 * formats the AnnexLibrary or AnnexSubclause contained as a top level element
-	 * of the resource.
+	 * Formats the annex text independently and replaces its region in the AADL document. Text formatting uses the
+	 * annex parse result. During serialization, embedded annex formatters use the serialized regions of the attached
+	 * annex so that names can be derived from its AADL scope.
 	 *
 	 * For figuring out how to invoke the formatter such that a String is returned,
 	 * I looked at FormatterTestHelper to learn how to do that. The method of most
@@ -3242,10 +3224,6 @@ public class Aadl2Formatter extends PropertiesFormatter {
 	 * is not enough to simply call ISemanticRegion.replaceWith(String). This must
 	 * be wrapped in an ITextReplacer which is then added to the document. See
 	 * https://www.eclipse.org/forums/index.php/t/1093069/
-	 *
-	 * Since the annex object is placed into its resource, it is removed from its
-	 * existing resource. The caller of this method is responsible for re-attaching
-	 * the annex object to the DefaultAnnexLibrary or DefaultAnnexSubclause.
 	 *
 	 * @param annexObject
 	 *            The AnnexLibrary or AnnexSubclause to format.
@@ -3263,19 +3241,32 @@ public class Aadl2Formatter extends PropertiesFormatter {
 	private void formatAnnexText(NamedElement annexObject, String annexName,
 			ISemanticRegion sourceTextRegion, int indentationLevel, IFormattableDocument document) {
 		if (annexObject != null && sourceTextRegion != null) {
+			var owner = annexObject.eContainer();
+			var feature = annexObject.eContainingFeature();
 			try {
 				unsafeFormatAnnexText(annexObject, annexName, sourceTextRegion, indentationLevel, document);
 			} catch (ConfigurationException | ProvisionException exception) {
 				// The annex does not have a formatter.
+			} finally {
+				if (annexObject.eContainer() != owner) {
+					performModification(owner, () -> owner.eSet(feature, annexObject));
+				}
 			}
 		}
 	}
 
 	private void unsafeFormatAnnexText(NamedElement annexObject, String annexName,
 			ISemanticRegion sourceTextRegion, int indentationLevel, IFormattableDocument document) {
-		if (getTextRegionAccess() instanceof NodeModelBasedRegionAccess) {
+		var access = getTextRegionAccess();
+		// The change serializer edits an existing annex body as one sourceText token. Re-serializing the parsed
+		// annex here would overwrite those textual edits (and reformat unrelated parts of the annex).
+		if (access instanceof ITextRegionAccessDiff diff
+				&& diff.getOriginalTextRegionAccess().regionForEObject(annexObject.eContainer()) != null) {
+			return;
+		}
+		if (access instanceof NodeModelBasedRegionAccess) {
 			formatAnnexTextFromNodeModel(annexObject, sourceTextRegion, indentationLevel, document);
-		} else if (getTextRegionAccess() instanceof StringBasedRegionAccess) {
+		} else if (access instanceof StringBasedRegionAccess) {
 			formatAnnexTextFromSerializer(annexObject, annexName, sourceTextRegion, indentationLevel, document);
 		}
 	}
@@ -3324,8 +3315,10 @@ public class Aadl2Formatter extends PropertiesFormatter {
 			return;
 		}
 		try {
-			// Create resource and populate it with the library or subclause.
-			setupAnnexResource(annexInjector, annexObject);
+			// Other annex formatters expect the annex to be the first object in a standalone resource.
+			if (!(annexFormatter instanceof AbstractAnnexFormatter)) {
+				setupAnnexResource(annexInjector, annexObject);
+			}
 			var request = annexInjector.getInstance(FormatterRequest.class);
 			var serializer = (Serializer) annexInjector.getInstance(ISerializer.class);
 

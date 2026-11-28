@@ -87,7 +87,7 @@ import org.osate.xtext.aadl2.errormodel.errorModel.TypeToken;
 import org.osate.xtext.aadl2.errormodel.errorModel.TypeTransformation;
 import org.osate.xtext.aadl2.errormodel.errorModel.TypeTransformationSet;
 import org.osate.xtext.aadl2.errormodel.services.ErrorModelGrammarAccess;
-import org.osate.xtext.aadl2.properties.formatting2.PropertiesFormatter;
+import org.osate.xtext.aadl2.formatting2.AbstractAnnexFormatter;
 
 import com.google.common.collect.Iterables;
 import com.google.inject.Inject;
@@ -95,7 +95,7 @@ import com.google.inject.Inject;
 /**
  * @since 5.0
  */
-public class ErrorModelFormatter extends PropertiesFormatter {
+public class ErrorModelFormatter extends AbstractAnnexFormatter {
 	@Inject
 	@Extension
 	private ErrorModelGrammarAccess grammarAccess;
