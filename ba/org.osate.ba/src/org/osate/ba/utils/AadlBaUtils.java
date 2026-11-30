@@ -87,6 +87,7 @@ import org.osate.aadl2.PropertyExpression;
 import org.osate.aadl2.PropertyType;
 import org.osate.aadl2.Prototype;
 import org.osate.aadl2.PrototypeBinding;
+import org.osate.aadl2.RangeType;
 import org.osate.aadl2.StringLiteral;
 import org.osate.aadl2.Subcomponent;
 import org.osate.aadl2.SubprogramAccess;
@@ -98,6 +99,7 @@ import org.osate.aadl2.SubprogramSubcomponent;
 import org.osate.aadl2.SystemSubcomponent;
 import org.osate.aadl2.ThreadGroup;
 import org.osate.aadl2.UnitLiteral;
+import org.osate.aadl2.modelsupport.util.AadlUtil;
 import org.osate.ba.aadlba.BehaviorBooleanLiteral;
 import org.osate.ba.aadlba.BehaviorElement;
 import org.osate.ba.aadlba.BehaviorFeatureType;
@@ -337,7 +339,13 @@ public class AadlBaUtils {
 	 * @exception UnsupportedOperationException for the unsupported types
 	 */
 	public static DataRepresentation getDataRepresentation(PropertyReference pr) {
-		var element = pr.getProperties().getLast().getProperty().getElement();
+		var name = pr.getProperties().getLast();
+		if (name.getField() != null) {
+			var type = AadlUtil.getBasePropertyType(getPropertyType(name.getProperty()));
+			return type instanceof RangeType range && range.getNumberType() != null
+					? getDataRepresentation(range.getNumberType()) : DataRepresentation.UNKNOWN;
+		}
+		var element = name.getProperty().getElement();
 
 		if (element == null) {
 			// An unresolved property field denotes no value, so there is nothing to classify. An unknown

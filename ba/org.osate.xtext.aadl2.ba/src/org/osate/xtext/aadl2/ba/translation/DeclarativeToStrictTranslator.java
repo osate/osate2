@@ -115,6 +115,7 @@ import org.osate.ba.aadlba.ForOrForAllStatement;
 import org.osate.ba.aadlba.GroupHolder;
 import org.osate.ba.aadlba.GroupableElement;
 import org.osate.ba.aadlba.IndexableElement;
+import org.osate.ba.aadlba.IntegerRange;
 import org.osate.ba.aadlba.InternalPortHolder;
 import org.osate.ba.aadlba.InternalPortSendAction;
 import org.osate.ba.aadlba.IterativeVariable;
@@ -786,7 +787,8 @@ public final class DeclarativeToStrictTranslator {
 		 * </p>
 		 */
 		private DataClassifier iteratedElementClassifier(final ForOrForAllStatement loop) {
-			if (!(loop.getIteratedValues() instanceof Element iterated)) {
+			final var iterated = loop.getIteratedValues();
+			if (iterated == null || iterated instanceof IntegerRange) {
 				return null;
 			}
 			try {
@@ -1177,6 +1179,15 @@ public final class DeclarativeToStrictTranslator {
 					? findEnumeratorsAssociation(owner)
 					: null;
 			for (final var field : fields) {
+				final var selector = field.getSelector();
+				if (selector != null) {
+					// A bound qualifies the preceding property name and has no declaration of its own.
+					final var bound = "upper_bound".equalsIgnoreCase(selector) ? FACTORY.createUpperBound()
+							: FACTORY.createLowerBound();
+					result.getProperties().getLast().setField(trace(bound, field));
+					previous = null;
+					continue;
+				}
 				var resolved = selectPropertyFieldValue(previous, field);
 				if (resolved == null && previous == primaryElement && enumerators != null) {
 					resolved = selectPropertyFieldValue(enumerators, field);

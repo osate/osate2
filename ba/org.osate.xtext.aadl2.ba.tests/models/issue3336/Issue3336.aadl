@@ -1,0 +1,15 @@
+package Issue3336
+public
+	with Base_Types;
+	system Example
+	end Example;
+
+	system implementation Example.i
+		annex behavior_specification {**
+			variables
+				counter: Base_Types::Integer;
+			states
+				idle: initial final state;
+		**};
+	end Example.i;
+end Issue3336;

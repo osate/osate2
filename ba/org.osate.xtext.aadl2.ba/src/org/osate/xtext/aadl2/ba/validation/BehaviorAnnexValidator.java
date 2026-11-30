@@ -573,8 +573,7 @@ public final class BehaviorAnnexValidator extends AbstractBehaviorAnnexValidator
 	/**
 	 * A field selected on {@code Data_Model::Enumerators} names an enumerator of the prefixed enumeration, and the
 	 * enumerators are exactly the strings of that list, so a field that resolved to nothing is a name that is not one
-	 * of them. Only this property is checked: an unresolved holder is not an error in general, because a legal range
-	 * bound and a record field of a property that has no value also resolve to nothing.
+	 * of them. A record field of a property that has no value can also have an unresolved holder.
 	 *
 	 * @return {@code true} when the reference selects no unknown enumerator
 	 */

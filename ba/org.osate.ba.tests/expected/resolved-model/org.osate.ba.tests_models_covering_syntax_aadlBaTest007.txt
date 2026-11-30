@@ -208,8 +208,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : PropertySetPropertyReference
                     properties[0] : PropertyNameHolder
                       property : PropertyExpressionHolder element=RangeValue [RangeValue]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : UpperBound
     actions[4] : BehaviorActionBlock
       content : AssignmentAction
         target : BehaviorVariableHolder element=int [BehaviorVariable]
@@ -221,8 +220,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : PropertySetPropertyReference
                     properties[0] : PropertyNameHolder
                       property : PropertyExpressionHolder element=RangeValue [RangeValue]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : LowerBound
     actions[5] : BehaviorActionBlock
       content : IfStatement
         behaviorActions : AssignmentAction
@@ -605,8 +603,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : PropertySetPropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : UpperBound
     actions[28] : BehaviorActionBlock
       content : AssignmentAction
         target : BehaviorVariableHolder element=int [BehaviorVariable]
@@ -618,8 +615,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : PropertySetPropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : LowerBound
     actions[29] : BehaviorActionBlock
       content : IfStatement
         behaviorActions : AssignmentAction
@@ -794,8 +790,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierPropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : UpperBound
     actions[41] : BehaviorActionBlock
       content : AssignmentAction
         target : BehaviorVariableHolder element=int [BehaviorVariable]
@@ -807,8 +802,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierPropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : LowerBound
     actions[42] : BehaviorActionBlock
       content : IfStatement
         behaviorActions : AssignmentAction
@@ -1184,8 +1178,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : UpperBound
                     component : BehaviorVariableHolder element=local_var [BehaviorVariable]
     actions[65] : BehaviorActionBlock
       content : AssignmentAction
@@ -1198,8 +1191,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : LowerBound
                     component : BehaviorVariableHolder element=local_var [BehaviorVariable]
     actions[66] : BehaviorActionBlock
       content : IfStatement
@@ -1626,8 +1618,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : UpperBound
                     component : DataAccessPrototypeHolder element=PropertyReferenceTest::MyThread.myDataPrototype [FeaturePrototype]
     actions[91] : BehaviorActionBlock
       content : AssignmentAction
@@ -1640,8 +1631,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : LowerBound
                     component : DataAccessPrototypeHolder element=PropertyReferenceTest::MyThread.myDataPrototype [FeaturePrototype]
     actions[92] : BehaviorActionBlock
       content : IfStatement
@@ -2066,8 +2056,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : UpperBound
                     component : DataPortHolder element=PropertyReferenceTest::MyThread.portMyData [DataPort]
     actions[117] : BehaviorActionBlock
       content : AssignmentAction
@@ -2080,8 +2069,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : LowerBound
                     component : DataPortHolder element=PropertyReferenceTest::MyThread.portMyData [DataPort]
     actions[118] : BehaviorActionBlock
       content : IfStatement
@@ -2479,8 +2467,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : UpperBound
                     component : DataSubcomponentHolder element=PropertyReferenceTest::MyThreadv2.impl.subMyData [DataSubcomponent]
     actions[141] : BehaviorActionBlock
       content : AssignmentAction
@@ -2493,8 +2480,7 @@ annex[0] owner=PropertyReferenceTest::MyThreadv2.impl
                   firstValue : ClassifierFeaturePropertyReference
                     properties[0] : PropertyNameHolder
                       property : BasicPropertyHolder element=AadlBaTestPropertySet::aRange [Property]
-                    properties[1] : PropertyNameHolder
-                      property : BasicPropertyHolder element=<null>
+                      field : LowerBound
                     component : DataSubcomponentHolder element=PropertyReferenceTest::MyThreadv2.impl.subMyData [DataSubcomponent]
     actions[142] : BehaviorActionBlock
       content : IfStatement

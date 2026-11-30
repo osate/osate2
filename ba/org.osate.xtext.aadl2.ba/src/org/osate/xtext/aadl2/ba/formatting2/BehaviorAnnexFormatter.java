@@ -40,7 +40,7 @@ import org.osate.xtext.aadl2.ba.behaviorAnnex.BehaviorAnnex;
 import org.osate.xtext.aadl2.ba.behaviorAnnex.BehaviorPropertyAssociation;
 import org.osate.xtext.aadl2.ba.behaviorAnnex.IfStatement;
 import org.osate.xtext.aadl2.ba.services.BehaviorAnnexGrammarAccess;
-import org.osate.xtext.aadl2.properties.formatting2.PropertiesFormatter;
+import org.osate.xtext.aadl2.formatting2.AbstractAnnexFormatter;
 
 import com.google.inject.Inject;
 
@@ -60,7 +60,7 @@ import com.google.inject.Inject;
  * of that rule: a region that a data type rule produced carries the rule call, so the keywords inside
  * {@code RelationalOperator} and its siblings never appear as a grammar element.
  */
-public final class BehaviorAnnexFormatter extends PropertiesFormatter {
+public final class BehaviorAnnexFormatter extends AbstractAnnexFormatter {
 	@Inject
 	private BehaviorAnnexGrammarAccess grammarAccess;
 
