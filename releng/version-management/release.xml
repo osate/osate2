@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <release>
-	<product name="osate2" id="org.osate.branding.osate2" version="2.21.90">
-		<feature name="org.osate.core.feature" version="15.0.0"/>
+	<product name="osate2" id="org.osate.branding.osate2" version="2.22.90">
+		<feature name="org.osate.core.feature" version="15.1.0"/>
 		<feature name="org.osate.plugins.feature" version="10.0.1"/>
-		<feature name="org.osate.xtext.aadl2.errormodel.feature" version="14.0.0"/>
-		<feature name="org.osate.ge.feature" version="5.13.0"/>
+		<feature name="org.osate.xtext.aadl2.errormodel.feature" version="14.0.1"/>
+		<feature name="org.osate.ge.feature" version="5.14.0"/>
 		<feature name="org.osate.ge.errormodel.feature" version="5.2.4"/>
-		<feature name="org.osate.ba.feature" version="10.0.0"/>
+		<feature name="org.osate.ba.feature" version="10.0.1"/>
 		<feature name="org.osate.ge.ba.feature" version="3.0.1"/>
 		<feature name="org.osate.utils.feature" version="4.0.0"/>
 		<feature name="org.osate.alisa.workbench.sdk" version="9.0.1"/>
@@ -31,7 +31,7 @@
 		<feature name="openjfx.standard.feature" version="17.0.2"/>
 		<feature name="openjfx.swing.feature" version="17.0.2"/>
 		<feature name="openjfx.swt.feature" version="17.0.2"/>
-		<feature name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.12"/>
+		<feature name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.13"/>
 	</product>
 	<feature name="openjfx.standard.feature" version="17.0.2">
 		<plugin name="openjfx.base" version="17.0.2"/>
@@ -268,16 +268,16 @@
 		<plugin name="org.eclipse.core.net" version="1.5.800"/>
 		<plugin name="org.eclipse.equinox.security" version="1.4.700"/>
 	</feature>
-	<feature name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.12">
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.aarch64" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.riscv64" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.ppc64le" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.x86_64" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.x86_64" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.aarch64" fragment="true" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.aarch64" version="21.0.12"/>
-		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.x86_64" version="21.0.12"/>
+	<feature name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.13">
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.riscv64" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.aarch64" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.ppc64le" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.x86_64" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.aarch64" fragment="true" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.x86_64" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.x86_64" version="21.0.13"/>
+		<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.aarch64" version="21.0.13"/>
 	</feature>
 	<feature name="org.eclipse.mylyn.context.feature" version="4.9.0">
 		<plugin name="org.eclipse.mylyn.context.core" version="4.9.0"/>
@@ -436,16 +436,16 @@
 		<plugin name="org.osate.alisa.help" version="1.0.11"/>
 		<plugin name="org.osate.alisa.contribution" version="1.1.4"/>
 	</feature>
-	<feature name="org.osate.ba.feature" version="10.0.0">
-		<plugin name="org.osate.ba" version="10.0.0"/>
+	<feature name="org.osate.ba.feature" version="10.0.1">
+		<plugin name="org.osate.ba" version="10.0.1"/>
 		<plugin name="org.osate.ba.edit" version="9.0.0"/>
 		<plugin name="org.osate.ba.contrib" version="1.1.0"/>
-		<plugin name="org.osate.xtext.aadl2.ba" version="2.0.0"/>
+		<plugin name="org.osate.xtext.aadl2.ba" version="2.0.1"/>
 		<plugin name="org.osate.xtext.aadl2.ba.edit" version="1.1.0"/>
 		<plugin name="org.osate.xtext.aadl2.ba.ide" version="2.0.0"/>
 		<plugin name="org.osate.xtext.aadl2.ba.ui" version="2.0.0"/>
 	</feature>
-	<feature name="org.osate.core.feature" version="15.0.0">
+	<feature name="org.osate.core.feature" version="15.1.0">
 		<feature name="org.osate.license" version="1.0.7" license="true"/>
 		<plugin name="org.osate.aadl2" version="7.0.0"/>
 		<plugin name="org.osate.aadl2.edit" version="7.0.0"/>
@@ -456,10 +456,10 @@
 		<plugin name="org.osate.branding" version="1.7.1"/>
 		<plugin name="org.osate.core" version="5.1.1"/>
 		<plugin name="org.osate.pluginsupport" version="7.4.0"/>
-		<plugin name="org.osate.help" version="2.21.90"/>
+		<plugin name="org.osate.help" version="2.22.90"/>
 		<plugin name="org.osate.ui" version="7.0.1"/>
 		<plugin name="org.osate.workspace" version="4.1.3"/>
-		<plugin name="org.osate.xtext.aadl2" version="9.1.0"/>
+		<plugin name="org.osate.xtext.aadl2" version="9.2.0"/>
 		<plugin name="org.osate.xtext.aadl2.properties" version="5.0.0"/>
 		<plugin name="org.osate.xtext.aadl2.properties.ide" version="3.0.0"/>
 		<plugin name="org.osate.xtext.aadl2.properties.ui" version="6.0.0"/>
@@ -488,12 +488,12 @@
 		<feature name="org.osate.license" version="1.0.7" license="true"/>
 		<plugin name="org.osate.ge.errormodel" version="2.3.4"/>
 	</feature>
-	<feature name="org.osate.ge.feature" version="5.13.0">
+	<feature name="org.osate.ge.feature" version="5.14.0">
 		<feature name="org.osate.license" version="1.0.7" license="true"/>
 		<plugin name="org.osate.ge" version="3.2.3"/>
 		<plugin name="org.osate.ge.doc" version="1.0.12"/>
 		<plugin name="org.osate.ge.diagram" version="2.2.1"/>
-		<plugin name="org.osate.ge.gef" version="1.13.0"/>
+		<plugin name="org.osate.ge.gef" version="1.14.0"/>
 		<plugin name="org.osate.ge.gef.ui" version="1.3.1"/>
 		<plugin name="org.osate.ge.swt" version="2.2.1"/>
 	</feature>
@@ -519,10 +519,10 @@
 	<feature name="org.osate.utils.feature" version="4.0.0">
 		<plugin name="org.osate.utils" version="4.0.0"/>
 	</feature>
-	<feature name="org.osate.xtext.aadl2.errormodel.feature" version="14.0.0">
+	<feature name="org.osate.xtext.aadl2.errormodel.feature" version="14.0.1">
 		<feature name="org.osate.license" version="1.0.7" license="true"/>
 		<plugin name="org.osate.aadl2.errormodel.analysis" version="1.3.1"/>
-		<plugin name="org.osate.xtext.aadl2.errormodel" version="9.0.0"/>
+		<plugin name="org.osate.xtext.aadl2.errormodel" version="9.0.1"/>
 		<plugin name="org.osate.xtext.aadl2.errormodel.ide" version="3.0.0"/>
 		<plugin name="org.osate.xtext.aadl2.errormodel.ui" version="9.0.0"/>
 		<plugin name="org.osate.aadl2.errormodel.contrib" version="1.0.12"/>
@@ -709,15 +709,15 @@
 	<plugin name="org.eclipse.jface.text" version="3.29.0"/>
 	<plugin name="org.eclipse.jsch.core" version="1.5.700"/>
 	<plugin name="org.eclipse.jsch.ui" version="1.5.800"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.aarch64" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.ppc64le" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.riscv64" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.x86_64" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.aarch64" fragment="true" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.x86_64" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.aarch64" version="21.0.12"/>
-	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.x86_64" version="21.0.12"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.aarch64" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.ppc64le" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.riscv64" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.linux.x86_64" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.aarch64" fragment="true" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.macosx.x86_64" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.aarch64" version="21.0.13"/>
+	<plugin name="org.eclipse.justj.openjdk.hotspot.jre.full.stripped.win32.x86_64" version="21.0.13"/>
 	<plugin name="org.eclipse.ltk.core.refactoring" version="3.15.100"/>
 	<plugin name="org.eclipse.ltk.ui.refactoring" version="3.13.700"/>
 	<plugin name="org.eclipse.mylyn.context.core" version="4.9.0"/>
@@ -855,7 +855,7 @@
 	<plugin name="org.osate.analysis.resource.management" version="4.2.3"/>
 	<plugin name="org.osate.annexsupport" version="5.0.1"/>
 	<plugin name="org.osate.assure" version="4.2.4"/>
-	<plugin name="org.osate.ba" version="10.0.0"/>
+	<plugin name="org.osate.ba" version="10.0.1"/>
 	<plugin name="org.osate.ba.contrib" version="1.1.0"/>
 	<plugin name="org.osate.ba.edit" version="9.0.0"/>
 	<plugin name="org.osate.branding" version="1.7.1"/>
@@ -871,10 +871,10 @@
 	<plugin name="org.osate.ge.diagram" version="2.2.1"/>
 	<plugin name="org.osate.ge.doc" version="1.0.12"/>
 	<plugin name="org.osate.ge.errormodel" version="2.3.4"/>
-	<plugin name="org.osate.ge.gef" version="1.13.0"/>
+	<plugin name="org.osate.ge.gef" version="1.14.0"/>
 	<plugin name="org.osate.ge.gef.ui" version="1.3.1"/>
 	<plugin name="org.osate.ge.swt" version="2.2.1"/>
-	<plugin name="org.osate.help" version="2.21.90"/>
+	<plugin name="org.osate.help" version="2.22.90"/>
 	<plugin name="org.osate.importer" version="3.0.1"/>
 	<plugin name="org.osate.importer.simulink" version="1.2.2"/>
 	<plugin name="org.osate.modelstats" version="1.2.2"/>
@@ -896,12 +896,12 @@
 	<plugin name="org.osate.verify.ide" version="1.0.1"/>
 	<plugin name="org.osate.verify.ui" version="5.2.4"/>
 	<plugin name="org.osate.workspace" version="4.1.3"/>
-	<plugin name="org.osate.xtext.aadl2" version="9.1.0"/>
-	<plugin name="org.osate.xtext.aadl2.ba" version="2.0.0"/>
+	<plugin name="org.osate.xtext.aadl2" version="9.2.0"/>
+	<plugin name="org.osate.xtext.aadl2.ba" version="2.0.1"/>
 	<plugin name="org.osate.xtext.aadl2.ba.edit" version="1.1.0"/>
 	<plugin name="org.osate.xtext.aadl2.ba.ide" version="2.0.0"/>
 	<plugin name="org.osate.xtext.aadl2.ba.ui" version="2.0.0"/>
-	<plugin name="org.osate.xtext.aadl2.errormodel" version="9.0.0"/>
+	<plugin name="org.osate.xtext.aadl2.errormodel" version="9.0.1"/>
 	<plugin name="org.osate.xtext.aadl2.errormodel.edit" version="1.2.1"/>
 	<plugin name="org.osate.xtext.aadl2.errormodel.ide" version="3.0.0"/>
 	<plugin name="org.osate.xtext.aadl2.errormodel.ui" version="9.0.0"/>
